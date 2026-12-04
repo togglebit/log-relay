@@ -1,23 +1,41 @@
 # Log-Relay for Kvaser Edge
 
+## Dashboard overview
+
+![Log-Relay dashboard showing recording status, device time, LED indicators, disk usage, logfile conversion and upload counters, CAN bus status, and network connections.](assets/log-relay.png)
+
+*Illustrative dashboard screenshot supplied by the Kvaser Americas team.*
+
 **Kvaser Americas · Example application · 0.4.3 beta · Development build**
 
-Capture CAN traffic on Kvaser Edge, convert completed logs locally, and relay finished files to a remote server when connectivity is available. Use the browser dashboard to configure logging, monitor storage and uploads, and view CAN and network status.
+Use Log-Relay to collect CAN traffic from a vehicle, machine, or test bench and get the recordings back to your team. The Kvaser Edge records traffic and converts completed logs on the device, then uploads the files to your chosen destination, such as an SFTP server or Dropbox, when it can connect.
 
 [![Download Log-Relay 0.4.3 beta](assets/download-log-relay.svg)](https://github.com/Kvaser-Americas/log-relay/releases/download/v0.4.3-beta/log-relay-0.4.3-beta.zip)
 
 **Download the beta container bundle**, then extract the ZIP on your computer. The download is approximately 624 MB.
 
-
 > **Example software — provided as-is**
 >
 > This application is provided **as-is, as an example**, without warranty or guaranteed technical support, updates, or bug fixes. You are responsible for evaluation, installation, configuration, testing, maintenance, and determining suitability for your use. Back up device configuration and logs before installation.
 
-## Screenshot
+## Using Log-Relay
 
-![Log-Relay dashboard showing recording status, device time, LED indicators, disk usage, logfile conversion and upload counters, CAN bus status, and network connections.](assets/log-relay.png)
+1. **Open the dashboard.** After installing the container, connect your computer directly to the Edge configuration Ethernet port. Put your computer on the same subnet, for example `192.168.10.10/24`, then open <http://192.168.10.100:8080/> and set an admin password on first use.
+2. **Set up the CAN bus.** Connect the Edge to your CAN network. In the dashboard, enable the channels you want to record and match each channel's bitrate to its bus.
+3. **Choose where to send the files.** Open **Logger → File Upload → Cloud Connection**, choose a destination, and enter its connection details. Test the connection before recording.
+4. **Record a short test.** Start recording with traffic on the CAN bus. Check **Overview** for the recording status and active file, then stop recording to close the test log. The Edge converts the completed log locally and queues it for upload.
+5. **Check delivery.** Use **Logfile Upload** to see whether the file is waiting for conversion, queued for relay, or uploaded. Open the destination and confirm the file arrived.
 
-*Illustrative dashboard screenshot supplied by the Kvaser Americas team
+If the network drops during a recording, the Edge keeps logging locally. Completed files wait on the device until it can reach the file destination. Check the **Disk** panel during longer runs or extended outages.
+
+## File delivery, VPN, and fleet monitoring
+
+| Feature | What you can do in 0.4.3 beta |
+| --- | --- |
+| **SFTP file upload** | Send completed CAN log files to a server and folder you control. Enter the host, port, username, and remote folder. Use password or SSH key authentication, and check the server fingerprint when prompted. |
+| **Dropbox file upload** | Send completed CAN log files directly to Dropbox. Choose **Dropbox** in **Cloud Connection** and provide the Dropbox authorization token. |
+| **VPN access** | In **VPN → Settings**, choose **WireGuard** or **Tailscale** to connect the Edge to a private network. For example, use the tunnel to reach an SFTP server that is only accessible on that network. |
+| **ThingsBoard fleet monitoring** | In **Fleet Management**, select **ThingsBoard** and enter the server details and device access token. Monitor device telemetry such as network status, GPS when available, and log-file events such as upload completion. The CAN recordings themselves go to the configured file destination. |
 
 ## What is included
 
@@ -29,15 +47,13 @@ Capture CAN traffic on Kvaser Edge, convert completed logs locally, and relay fi
 - `host-config.yaml`: selects the **LinuxCAN** host driver for this image.
 - Application `LICENSE` and `NOTICE`, installation notes, and SHA-256 checksums.
 
-The beta designation comes from the supplied `0.4.3 beta` release folder. No separate version-specific changelog was supplied. The embedded application README describes CAN capture using Kvaser CANlib/LinuxCAN, local conversion with kvlclib, relay services, and a browser manager.
-
 ## Requirements
 
 - A Kvaser Edge unit matching one of the supplied hardware configuration variants; actual compatibility must be verified on your device.
 - Suitable power, USB connection for onboarding, and a computer able to copy files to USB mass storage.
 - A direct Ethernet connection for administration, with your computer on the device configuration subnet.
 - A compatible Kvaser Edge OS installation.
-- Network connectivity and destination credentials if you configure remote file relay.
+- For uploads, a network connection to your file destination and credentials that allow the Edge to write files.
 
 ---
 
