@@ -37,6 +37,19 @@ If the network drops during a recording, the Edge keeps logging locally. Complet
 | **VPN access** | In **VPN → Settings**, choose **WireGuard** or **Tailscale** to connect the Edge to a private network. For example, use the tunnel to reach an SFTP server that is only accessible on that network. |
 | **ThingsBoard fleet monitoring** | In **Fleet Management**, select **ThingsBoard** and enter the server details and device access token. Monitor device telemetry such as network status, GPS when available, and log-file events such as upload completion. The CAN recordings themselves go to the configured file destination. |
 
+## Live CAN access with CanKing Remote
+
+Use **CanKing Remote** mode to access the Edge unit's live CAN channels over the network from CanKing 7.6 on your computer.
+
+1. Stop any active recording. In the Edge dashboard, open **Mode**. If prompted, click **Install CanKing** to install CanKing Service. The Edge needs internet access for this step.
+2. Under **Operating Mode**, select **CanKing Remote** as the current mode and click **Switch Now**.
+3. In the **Mode** tab, set a **Service API Key** and confirm the listening port (default `36701`). Generate and download the TLS certificate (`.pem`). On Windows, place it in `C:\ProgramData\Kvaser\CanKing\ca-certificates` on the PC running CanKing.
+4. In CanKing, add a remote connection using the Edge hostname or IP address and listening port. Use the service API key as the connection password.
+
+On-device recording is available in **Logger** mode. Switch back to **Logger** on the **Mode** tab before starting another recording.
+
+[Kvaser CanKing Remote guide](https://kvaser.com/developer-blog/kvaser-canking-remote-access-can-buses-over-the-network/)
+
 ## What is included
 
 - `rootfs.tar.xz`: prebuilt Debian arm64 container image containing the application.
