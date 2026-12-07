@@ -14,6 +14,8 @@ Use Log-Relay to collect CAN traffic from a vehicle, machine, or test bench and 
 
 **Download the beta container bundle**, then extract the ZIP on your computer. The download is approximately 624 MB.
 
+[Watch how to load Log-Relay on Kvaser Edge (YouTube)](https://www.youtube.com/watch?v=pbTCsE77sX0)
+
 > **Example software — provided as-is**
 >
 > This application is provided **as-is, as an example**, without warranty or guaranteed technical support, updates, or bug fixes. You are responsible for evaluation, installation, configuration, testing, maintenance, and determining suitability for your use. Back up device configuration and logs before installation.
